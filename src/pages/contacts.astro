@@ -1,0 +1,109 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import ContactForm from '@islands/ContactForm.tsx';
+import { site } from '@lib/site';
+---
+
+<BaseLayout
+  title="Контакты — AUREL"
+  description="Свяжитесь с ателье AUREL: телефон, Telegram и e-mail. Расскажите о задаче — предложим решение и честную оценку в течение дня."
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Контакты' }]} />
+      <p class="eyebrow" data-reveal>Контакты</p>
+      <h1 data-reveal>Давайте<br />поговорим</h1>
+      <p class="lead" data-reveal>
+        Расскажите о задаче — вернёмся с предложением и честной оценкой в течение
+        рабочего дня.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--flush contacts">
+    <div class="container">
+      <div class="contacts__grid">
+        <aside class="contacts__info">
+          <div class="contacts__block" data-reveal>
+            <p class="eyebrow">Телефон</p>
+            <a class="contacts__value" href={site.phoneHref}>{site.phoneDisplay}</a>
+            <p class="contacts__note">{site.workTime}</p>
+          </div>
+          <div class="contacts__block" data-reveal style="--reveal-delay:80ms">
+            <p class="eyebrow">Telegram</p>
+            <a class="contacts__value u-link" href={site.telegramHref} target="_blank" rel="noopener noreferrer">{site.telegramDisplay}</a>
+            <p class="contacts__note">Самый быстрый способ связаться</p>
+          </div>
+          <div class="contacts__block" data-reveal style="--reveal-delay:160ms">
+            <p class="eyebrow">E-mail</p>
+            <a class="contacts__value u-link" href={site.emailHref}>{site.email}</a>
+            <p class="contacts__note">Для брифов и документов</p>
+          </div>
+          <div class="contacts__block" data-reveal style="--reveal-delay:240ms">
+            <p class="eyebrow">Офис</p>
+            <p class="contacts__value">{site.address}</p>
+            <p class="contacts__note">Работаем с брендами по всему миру</p>
+          </div>
+          <ul class="contacts__social" data-reveal style="--reveal-delay:320ms">
+            {site.socials.map((s) => (
+              <li><a class="u-link u-link--gold uc" href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>
+            ))}
+          </ul>
+        </aside>
+
+        <div class="contacts__form" data-reveal style="--reveal-delay:120ms">
+          <ContactForm client:visible />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contacts__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+  .contacts__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+  }
+  .contacts__block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .contacts__value {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    color: var(--text-primary);
+    transition: color var(--duration-base) var(--ease-out);
+  }
+  a.contacts__value:hover {
+    color: var(--accent-gold);
+  }
+  .contacts__note {
+    font-size: var(--text-sm);
+    color: var(--text-faint);
+  }
+  .contacts__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+  }
+  .contacts__social a {
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 860px) {
+    .contacts__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

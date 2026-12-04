@@ -1,0 +1,274 @@
+---
+import { nav, site } from '@lib/site';
+import Wordmark from './Wordmark.astro';
+
+const pathname = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  if (href === '/') return pathname === '/';
+  return pathname.startsWith(href);
+}
+---
+
+<header class="header" data-header>
+  <div class="container header__inner">
+    <Wordmark />
+
+    <nav class="nav" aria-label="Основная навигация">
+      <ul class="nav__list">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['u-link nav__link', { 'is-active': isActive(item.href) }]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              data-nav-link
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__phone mono" href={site.phoneHref}>{site.phoneDisplay}</a>
+      <a class="btn btn--solid header__cta" href="/contacts/">Обсудить проект</a>
+      <button class="header__burger" type="button" data-burger aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="mobile-menu" data-menu hidden>
+  <nav class="menu__nav" aria-label="Мобильная навигация">
+    <ul class="menu__list">
+      <li><a class="menu__home" href="/">Главная</a></li>
+      {nav.map((item) => (
+        <li><a class:list={[{ 'menu__active': isActive(item.href) }]} href={item.href}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <div class="menu__footer">
+    <a class="menu__cta btn btn--gold" href="/contacts/">Обсудить проект</a>
+    <a class="menu__phone mono" href={site.phoneHref}>{site.phoneDisplay}</a>
+  </div>
+</div>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-header);
+    background: color-mix(in srgb, var(--bg-primary) 72%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition:
+      transform var(--duration-slow) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out),
+      background-color var(--duration-base) var(--ease-out);
+  }
+  .header.is-scrolled {
+    border-bottom-color: var(--border-subtle);
+    background: color-mix(in srgb, var(--bg-primary) 88%, transparent);
+  }
+  .header.is-hidden {
+    transform: translateY(-100%);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    height: var(--header-height);
+  }
+
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+  }
+  .nav__link {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+    transition: color var(--duration-base) var(--ease-out);
+  }
+  .nav__link:hover {
+    color: var(--text-primary);
+  }
+  .nav__link.is-active {
+    color: var(--text-primary);
+    background-size: 100% 1px;
+  }
+
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .header__phone {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+    transition: color var(--duration-base) var(--ease-out);
+  }
+  .header__phone:hover {
+    color: var(--accent-gold);
+  }
+  .header__cta {
+    padding: 0.7rem 1.6rem;
+  }
+
+  .header__burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+  }
+  .header__burger span {
+    display: block;
+    height: 1.5px;
+    width: 100%;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .header__burger[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+  .header__burger[aria-expanded='true'] span:nth-child(2) {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+
+  .menu {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-primary);
+    padding: var(--gutter);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: var(--z-menu);
+    overflow-y: auto;
+  }
+  .menu__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .menu__list a {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: var(--text-3xl);
+    line-height: 1.3;
+    padding-block: 0.75rem;
+    color: var(--text-primary);
+  }
+  .menu__list .menu__home {
+    color: var(--text-faint);
+    padding-top: 1rem;
+  }
+  .menu__list .menu__active {
+    color: var(--accent-gold);
+  }
+  .menu__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .menu__cta {
+    align-self: flex-start;
+  }
+  .menu__phone {
+    font-size: var(--text-lg);
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 1024px) {
+    .nav,
+    .header__cta,
+    .header__phone {
+      display: none;
+    }
+    .header__burger {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  // Скрытие/появление при скролле (вниз — прячем, вверх — показываем).
+  // Элементы шапки пересоздаются при клиентских переходах, поэтому ищем их каждый кадр.
+  let lastY = window.scrollY;
+  let ticking = false;
+  const onScroll = () => {
+    const header = document.querySelector<HTMLElement>('[data-header]');
+    const menu = document.querySelector<HTMLElement>('[data-menu]');
+    const y = window.scrollY;
+    header?.classList.toggle('is-scrolled', y > 12);
+    if (!menu || menu.hidden) {
+      header?.classList.toggle('is-hidden', y > lastY && y > 220);
+    }
+    lastY = y;
+    ticking = false;
+  };
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(onScroll);
+      }
+    },
+    { passive: true },
+  );
+
+  // Бургер-меню через делегирование — работает и после переходов между страницами
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const burger = target.closest<HTMLButtonElement>('[data-burger]');
+    const menu = document.querySelector<HTMLElement>('[data-menu]');
+    const link = target.closest<HTMLAnchorElement>('[data-menu] a');
+
+    if (burger) {
+      const header = document.querySelector<HTMLElement>('[data-header]');
+      const open = burger.getAttribute('aria-expanded') !== 'true';
+      if (menu) menu.hidden = !open;
+      burger.setAttribute('aria-expanded', String(open));
+      if (!open) header?.classList.remove('is-hidden');
+      return;
+    }
+    if (link && menu) {
+      menu.hidden = true;
+      document.querySelector<HTMLButtonElement>('[data-burger]')?.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Актуальная активная ссылка после переходов между страницами
+  document.addEventListener('astro:page-load', () => {
+    const path = window.location.pathname;
+    document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]').forEach((link) => {
+      const href = link.getAttribute('href') ?? '';
+      const active = href !== '/' && path.startsWith(href);
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  });
+</script>

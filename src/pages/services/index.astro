@@ -1,0 +1,180 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { services } from '@data/services';
+import { processSteps } from '@data/process';
+---
+
+<BaseLayout
+  title="Услуги — AUREL"
+  description="Веб-разработка, мобильные приложения и UI/UX дизайн премиального уровня. Проектируем цифровые продукты, которые приносят бизнесу деньги."
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Услуги' }]} />
+      <p class="eyebrow" data-reveal>Экспертиза</p>
+      <h1 data-reveal>Что мы умеем</h1>
+      <p class="lead" data-reveal>
+        Три направления, одна система мышления. Мы не распыляемся — мы делаем
+        глубоко и доводим продукт до измеримого результата.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--flush services-list">
+    <div class="container">
+      <div class="services-list__rows">
+        {services.map((s, i) => (
+          <a class="service-row" href={`/services/${s.slug}/`} data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <span class="service-row__index mono">/{s.index}</span>
+            <div class="service-row__body">
+              <h2 class="service-row__title">{s.name}</h2>
+              <p class="service-row__tagline gold">{s.tagline}</p>
+              <p class="service-row__desc">{s.description}</p>
+            </div>
+            <div class="service-row__side">
+              <span class="service-row__cat mono">{s.category}</span>
+              <span class="service-row__arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section services-how">
+    <div class="container">
+      <div class="services-how__grid">
+        <div>
+          <p class="eyebrow" data-reveal>Как мы работаем</p>
+          <h2 data-reveal>Прозрачный процесс из {processSteps.length} этапов</h2>
+        </div>
+        <div class="services-how__body">
+          <p class="lead" data-reveal>
+            От брифа до релиза и поддержки — вы всегда знаете, что происходит и
+            почему. Никаких «чёрных ящиков» и сюрпризов.
+          </p>
+          <a class="btn btn--outline" href="/process/" data-reveal>Смотреть процесс</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .services-list__rows {
+    display: flex;
+    flex-direction: column;
+  }
+  .service-row {
+    display: grid;
+    grid-template-columns: 96px 1fr auto;
+    gap: var(--space-10);
+    align-items: start;
+    padding-block: var(--space-12);
+    border-top: 1px solid var(--border-subtle);
+    transition: background-color var(--duration-base) var(--ease-out);
+  }
+  .services-list__rows .service-row:last-child {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .service-row:hover {
+    background: var(--bg-secondary);
+  }
+  .service-row__index {
+    color: var(--accent-gold);
+    font-size: var(--text-lg);
+    padding-top: 0.5rem;
+  }
+  .service-row__title {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-3);
+  }
+  .service-row__tagline {
+    font-size: var(--text-sm);
+    letter-spacing: 0.02em;
+    margin-bottom: var(--space-3);
+  }
+  .service-row__desc {
+    color: var(--text-muted);
+    max-width: 46ch;
+  }
+  .service-row__side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-8);
+    padding-top: 0.5rem;
+  }
+  .service-row__cat {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--text-faint);
+    max-width: 16ch;
+    text-align: right;
+  }
+  .service-row__arrow {
+    font-size: var(--text-2xl);
+    color: var(--accent-gold);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .service-row:hover .service-row__arrow {
+    transform: translate(4px, -4px);
+  }
+
+  .services-how {
+    background: var(--bg-inverse);
+    color: var(--text-inverse);
+  }
+  .services-how .eyebrow,
+  .services-how h2,
+  .services-how .lead {
+    color: var(--text-inverse);
+  }
+  .services-how h2 {
+    font-size: var(--text-4xl);
+    max-width: 16ch;
+  }
+  .services-how__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-16);
+    align-items: end;
+  }
+  .services-how__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
+  }
+  .services-how__body .lead {
+    color: var(--text-inverse);
+    opacity: 0.6;
+  }
+  .services-how .btn--outline {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: var(--text-inverse);
+  }
+  .services-how .btn--outline:hover {
+    background: #fff;
+    border-color: #fff;
+    color: #1a1a1a;
+  }
+
+  @media (max-width: 768px) {
+    .service-row {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+    .service-row__side {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .services-how__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

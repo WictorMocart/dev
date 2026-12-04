@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Страница не найдена — AUREL" noindex>
+  <section class="notfound">
+    <div class="container">
+      <p class="notfound__code mono">404</p>
+      <h1 class="notfound__title">Этой страницы<br />больше нет</h1>
+      <p class="lead notfound__lead">
+        Возможно, ссылка устарела или страница переехала. Начните с главной —
+        там точно есть что посмотреть.
+      </p>
+      <a class="btn btn--gold" href="/">Вернуться на главную</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-top: var(--header-height);
+  }
+  .notfound .container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+  .notfound__code {
+    font-size: var(--text-6xl);
+    color: var(--accent-gold);
+    letter-spacing: 0.05em;
+  }
+  .notfound__title {
+    font-size: var(--text-5xl);
+  }
+  .notfound__lead {
+    max-width: 40ch;
+    margin-bottom: var(--space-2);
+  }
+</style>

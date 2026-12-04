@@ -1,0 +1,47 @@
+---
+interface Props {
+  inverted?: boolean;
+}
+
+const { inverted = false } = Astro.props;
+---
+
+<a href="/" class:list={['wordmark', { 'wordmark--inverted': inverted }]} aria-label="AUREL — на главную">
+  <span class="wordmark__name">AUREL<span class="wordmark__dot">.</span></span>
+  <span class="wordmark__descriptor">цифровое ателье</span>
+</a>
+
+<style>
+  .wordmark {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1;
+    gap: 0.35rem;
+    flex: none;
+  }
+  .wordmark__name {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--text-primary);
+  }
+  .wordmark__dot {
+    color: var(--accent-gold);
+  }
+  .wordmark__descriptor {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    font-weight: 500;
+  }
+  .wordmark--inverted .wordmark__name {
+    color: var(--text-inverse);
+  }
+  .wordmark--inverted .wordmark__descriptor {
+    color: var(--text-inverse);
+    opacity: 0.55;
+  }
+</style>

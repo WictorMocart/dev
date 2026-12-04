@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c1a16"/>
+      <stop offset="0.6" stop-color="#121212"/>
+      <stop offset="1" stop-color="#2a251c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.2" cy="0.1" r="0.8">
+      <stop offset="0" stop-color="#c5a059" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#c5a059" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <circle cx="1080" cy="120" r="180" fill="none" stroke="#c5a059" stroke-opacity="0.25" stroke-width="1"/>
+  <line x1="80" y1="480" x2="520" y2="480" stroke="#c5a059" stroke-opacity="0.6" stroke-width="1"/>
+  <text x="80" y="340" font-family="Georgia, 'Times New Roman', serif" font-size="150" letter-spacing="18" fill="#f7f5f0">AUREL</text>
+  <text x="84" y="420" font-family="ui-monospace, monospace" font-size="30" letter-spacing="10" fill="#c5a059">ЦИФРОВОЕ АТЕЛЬЕ</text>
+  <text x="84" y="500" font-family="ui-monospace, monospace" font-size="24" letter-spacing="2" fill="#8f8b82">Сайты · Интерфейсы · Приложения</text>
+</svg>

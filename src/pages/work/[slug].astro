@@ -1,0 +1,296 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import AbstractCover from '@components/AbstractCover.astro';
+import { workCases, type WorkCase } from '@data/work';
+
+export function getStaticPaths() {
+  return workCases.map((c) => ({ params: { slug: c.slug }, props: { caseData: c } }));
+}
+
+interface Props {
+  caseData: WorkCase;
+}
+
+const { caseData: c } = Astro.props;
+const others = workCases.filter((x) => x.slug !== c.slug).slice(0, 3);
+---
+
+<BaseLayout
+  title={`${c.title} — кейс · AUREL`}
+  description={c.excerpt}
+  type="article"
+>
+  <section class="page-hero case-hero">
+    <div class="container">
+      <Breadcrumbs
+        items={[
+          { label: 'Главная', href: '/' },
+          { label: 'Портфолио', href: '/work/' },
+          { label: c.title },
+        ]}
+      />
+      <p class="eyebrow" data-reveal>{c.client} · {c.year}</p>
+      <h1 data-reveal>{c.title}</h1>
+      <p class="lead" data-reveal>{c.excerpt}</p>
+      <div class="case-hero__tags" data-reveal>
+        {c.services.map((s) => (
+          <span class="tag tag--gold">{s}</span>
+        ))}
+      </div>
+      <div class="case-hero__actions" data-reveal>
+        <a class="btn btn--gold" href={c.url} target="_blank" rel="noopener noreferrer">
+          Открыть сайт
+          <span class="btn__icon">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="container">
+      <div class="case-cover" data-reveal="scale">
+        <AbstractCover from={c.cover.from} to={c.cover.to} accent={c.cover.accent} ratio="21 / 9" />
+        <span class="case-cover__title" aria-hidden="true">{c.title}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="case-story">
+        <div class="case-story__block" data-reveal>
+          <p class="eyebrow">Задача</p>
+          <p class="case-story__text">{c.task}</p>
+        </div>
+        <div class="case-story__block" data-reveal style="--reveal-delay:120ms">
+          <p class="eyebrow">Решение</p>
+          <p class="case-story__text">{c.solution}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section case-results">
+    <div class="container">
+      <div class="case-results__grid">
+        {c.results.map((r, i) => (
+          <div class="case-results__item" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <span class="case-results__value">{r.value}</span>
+            <span class="case-results__label mono">{r.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="case-details" data-reveal>
+        <div class="case-details__col">
+          <p class="eyebrow">Технологии</p>
+          <div class="case-details__tags">
+            {c.stack.map((t) => (
+              <span class="tag">{t}</span>
+            ))}
+          </div>
+        </div>
+        <div class="case-details__col">
+          <p class="eyebrow">Услуги</p>
+          <ul class="case-details__list">
+            {c.services.map((s) => (
+              <li>{s}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section case-next">
+    <div class="container">
+      <hr class="rule" />
+      <div class="case-next__head">
+        <h2 data-reveal>Другие проекты</h2>
+        <a class="uc u-link u-link--gold" href="/work/" data-reveal>Все кейсы ↗</a>
+      </div>
+      <div class="case-next__grid">
+        {others.map((o, i) => (
+          <a class="case-next__card" href={`/work/${o.slug}/`} data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <div class="case-next__cover">
+              <AbstractCover from={o.cover.from} to={o.cover.to} accent={o.cover.accent} ratio="4 / 3" />
+            </div>
+            <span class="case-next__title">{o.title}</span>
+            <span class="case-next__cat mono">{o.category}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .case-hero {
+    gap: var(--space-4);
+  }
+  .case-hero h1 {
+    font-size: var(--text-6xl);
+  }
+  .case-hero__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .case-hero__actions {
+    display: flex;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .case-cover {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .case-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent 55%);
+  }
+  .case-cover__title {
+    position: absolute;
+    left: var(--space-8);
+    bottom: var(--space-6);
+    z-index: 2;
+    color: #fff;
+    font-family: var(--font-serif);
+    font-size: var(--text-5xl);
+    font-weight: 500;
+  }
+
+  .case-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+  }
+  .case-story__block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .case-story__text {
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+    color: var(--text-primary);
+  }
+
+  .case-results {
+    background: var(--bg-secondary);
+    border-block: 1px solid var(--border-subtle);
+  }
+  .case-results__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-10);
+  }
+  .case-results__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .case-results__value {
+    font-family: var(--font-serif);
+    font-size: var(--text-5xl);
+    color: var(--accent-gold);
+    line-height: 1;
+  }
+  .case-results__label {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .case-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+    padding-top: var(--space-10);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .case-details__col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .case-details__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .case-details__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .case-details__list li {
+    color: var(--text-muted);
+  }
+
+  .case-next__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-block: var(--space-12);
+  }
+  .case-next__head h2 {
+    font-size: var(--text-3xl);
+  }
+  .case-next__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+  }
+  .case-next__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .case-next__cover {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .case-next__title {
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    transition: color var(--duration-base) var(--ease-out);
+  }
+  .case-next__card:hover .case-next__title {
+    color: var(--accent-gold);
+  }
+  .case-next__cat {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+
+  @media (max-width: 768px) {
+    .case-story,
+    .case-details {
+      grid-template-columns: 1fr;
+    }
+    .case-results__grid,
+    .case-next__grid {
+      grid-template-columns: 1fr;
+    }
+    .case-cover__title,
+    .case-hero h1 {
+      font-size: var(--text-4xl);
+    }
+  }
+</style>

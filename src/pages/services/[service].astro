@@ -1,0 +1,328 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { services, getService, type Service } from '@data/services';
+import { site } from '@lib/site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { service: s.slug }, props: { service: s } }));
+}
+
+interface Props {
+  service: Service;
+}
+
+const { service: s } = Astro.props;
+
+const faq = [
+  {
+    q: `Сколько стоит ${s.name.toLowerCase()}?`,
+    a: 'Стоимость зависит от типа, сложности и сроков. Предварительный диапазон можно рассчитать в калькуляторе, а точную смету мы зафиксируем после бесплатного брифа.',
+  },
+  {
+    q: 'Какие сроки у такого проекта?',
+    a: 'В среднем от двух до восьми недель в зависимости от объёма. Ускоренный запуск возможен — обсудим на брифе.',
+  },
+  {
+    q: 'Что нужно для старта?',
+    a: 'Краткое описание задачи и целей. Остальное — исследование, архитектуру и документацию — мы берём на себя.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const crumbs = [
+  { label: 'Главная', href: '/' },
+  { label: 'Услуги', href: '/services/' },
+  { label: s.name },
+];
+---
+
+<BaseLayout
+  title={`${s.name} — AUREL`}
+  description={s.seoIntro}
+  jsonLd={[faqSchema]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow" data-reveal>Услуга · {s.index}</p>
+      <h1 data-reveal>{s.name}</h1>
+      <p class="lead" data-reveal>{s.tagline}</p>
+      <div class="svc-hero__cat mono" data-reveal>{s.category}</div>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="container">
+      <p class="svc-intro" data-reveal>{s.seoIntro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="svc-features">
+        {s.features.map((f, i) => (
+          <div class="svc-feature" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <span class="svc-feature__num mono">0{i + 1}</span>
+            <h3 class="svc-feature__title">{f.title}</h3>
+            <p class="svc-feature__text">{f.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section svc-meta">
+    <div class="container">
+      <div class="svc-meta__grid">
+        <div class="svc-meta__col" data-reveal>
+          <p class="eyebrow">Технологии</p>
+          <div class="svc-meta__tags">
+            {s.stack.map((t) => (
+              <span class="tag">{t}</span>
+            ))}
+          </div>
+        </div>
+        <div class="svc-meta__col" data-reveal style="--reveal-delay:100ms">
+          <p class="eyebrow">Что вы получаете</p>
+          <ul class="svc-meta__list">
+            {s.deliverables.map((d) => (
+              <li>{d}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section svc-results">
+    <div class="container">
+      <div class="svc-results__grid">
+        {s.results.map((r, i) => (
+          <div class="svc-results__item" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <span class="svc-results__value">{r.value}</span>
+            <span class="svc-results__label mono">{r.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section svc-faq">
+    <div class="container">
+      <div class="svc-faq__head">
+        <p class="eyebrow" data-reveal>Вопросы</p>
+        <h2 data-reveal>Часто спрашивают</h2>
+      </div>
+      <div class="svc-faq__list">
+        {faq.map((f, i) => (
+          <details class="svc-faq__item" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+            <summary class="svc-faq__q">{f.q}<span class="svc-faq__toggle" aria-hidden="true">+</span></summary>
+            <p class="svc-faq__a">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush svc-cta">
+    <div class="container">
+      <div class="svc-cta__inner" data-reveal>
+        <h2 data-reveal>Нужна {s.name.toLowerCase()}?</h2>
+        <p class="lead" data-reveal>Расскажите о задаче — вернёмся с предложением в течение дня.</p>
+        <a class="btn btn--gold" href={`/contacts/`} data-reveal>Обсудить проект</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .svc-hero__cat {
+    margin-top: var(--space-5);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+
+  .svc-intro {
+    font-family: var(--font-serif);
+    font-size: var(--text-3xl);
+    line-height: var(--leading-snug);
+    color: var(--text-primary);
+    max-width: 46ch;
+  }
+
+  .svc-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+  .svc-feature {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-10);
+    background: var(--bg-primary);
+  }
+  .svc-feature__num {
+    color: var(--accent-gold);
+    font-size: var(--text-sm);
+  }
+  .svc-feature__title {
+    font-size: var(--text-2xl);
+  }
+  .svc-feature__text {
+    color: var(--text-muted);
+    line-height: var(--leading-normal);
+  }
+
+  .svc-meta {
+    background: var(--bg-secondary);
+    border-block: 1px solid var(--border-subtle);
+  }
+  .svc-meta__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-16);
+  }
+  .svc-meta__col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+  .svc-meta__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .svc-meta__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .svc-meta__list li {
+    position: relative;
+    padding-left: 1.4rem;
+    color: var(--text-muted);
+  }
+  .svc-meta__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 0.7rem;
+    height: 1px;
+    background: var(--accent-gold);
+  }
+
+  .svc-results__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-10);
+  }
+  .svc-results__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .svc-results__value {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    font-weight: 500;
+    color: var(--accent-gold);
+    line-height: 1;
+    letter-spacing: var(--tracking-tight);
+  }
+  .svc-results__label {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .svc-faq__head {
+    margin-bottom: var(--space-10);
+  }
+  .svc-faq__head h2 {
+    font-size: var(--text-3xl);
+    margin-top: var(--space-3);
+  }
+  .svc-faq__list {
+    border-top: 1px solid var(--border-subtle);
+  }
+  .svc-faq__item {
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: var(--space-6);
+  }
+  .svc-faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    cursor: pointer;
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    list-style: none;
+  }
+  .svc-faq__q::-webkit-details-marker {
+    display: none;
+  }
+  .svc-faq__toggle {
+    flex: none;
+    color: var(--accent-gold);
+    font-family: var(--font-mono);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .svc-faq__item[open] .svc-faq__toggle {
+    transform: rotate(45deg);
+  }
+  .svc-faq__a {
+    margin-top: var(--space-4);
+    color: var(--text-muted);
+    line-height: var(--leading-loose);
+    max-width: 64ch;
+  }
+
+  .svc-cta {
+    background: var(--bg-inverse);
+    color: var(--text-inverse);
+  }
+  .svc-cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+  .svc-cta h2 {
+    color: var(--text-inverse);
+    font-size: var(--text-4xl);
+  }
+  .svc-cta .lead {
+    color: var(--text-inverse);
+    opacity: 0.6;
+    margin-bottom: var(--space-2);
+  }
+
+  @media (max-width: 768px) {
+    .svc-features,
+    .svc-meta__grid,
+    .svc-results__grid {
+      grid-template-columns: 1fr;
+    }
+    .svc-intro {
+      font-size: var(--text-2xl);
+    }
+  }
+</style>

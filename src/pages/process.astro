@@ -1,0 +1,160 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { processSteps } from '@data/process';
+import { site } from '@lib/site';
+---
+
+<BaseLayout
+  title="Процесс работы — AUREL"
+  description="Прозрачный процесс из шести этапов: от брифа и исследования до разработки, запуска и роста. Снимаем страхи клиентов и делаем всё предсказуемым."
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Процесс' }]} />
+      <p class="eyebrow" data-reveal>Прозрачность</p>
+      <h1 data-reveal>Как мы работаем</h1>
+      <p class="lead" data-reveal>
+        От брифа до релиза — шесть этапов, на каждом вы понимаете, что происходит
+        и почему. Никаких «чёрных ящиков» и скрытых доплат.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--flush process">
+    <div class="container">
+      <ol class="process__list">
+        {processSteps.map((p, i) => (
+          <li class="process__item" data-reveal style={`--reveal-delay:${(i % 2) * 60}ms`}>
+            <div class="process__rail">
+              <span class="process__index mono">{p.index}</span>
+              <span class="process__line" aria-hidden="true"></span>
+            </div>
+            <div class="process__body">
+              <div class="process__top">
+                <h2 class="process__title">{p.title}</h2>
+                <span class="process__duration mono">{p.duration}</span>
+              </div>
+              <p class="process__desc">{p.description}</p>
+              <ul class="process__out">
+                {p.deliverables.map((d) => (
+                  <li class="tag tag--solid">{d}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section process-cta">
+    <div class="container">
+      <div class="process-cta__inner" data-reveal>
+        <h2>Готовы начать с брифа?</h2>
+        <p class="lead">Это бесплатно и занимает до часа. На выходе — цели, KPI и план проекта.</p>
+        <a class="btn btn--gold" href="/contacts/">Записаться на бриф</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .process__list {
+    display: flex;
+    flex-direction: column;
+  }
+  .process__item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: var(--space-10);
+    position: relative;
+  }
+  .process__rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .process__index {
+    font-size: var(--text-3xl);
+    color: var(--accent-gold);
+    letter-spacing: 0.02em;
+  }
+  .process__line {
+    display: block;
+    width: 1px;
+    flex: 1;
+    background: var(--border-subtle);
+  }
+  .process__item:last-child .process__line {
+    display: none;
+  }
+  .process__body {
+    padding-bottom: var(--space-16);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 56rem;
+  }
+  .process__item:last-child .process__body {
+    padding-bottom: 0;
+  }
+  .process__top {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+  }
+  .process__title {
+    font-size: var(--text-3xl);
+  }
+  .process__duration {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    white-space: nowrap;
+  }
+  .process__desc {
+    color: var(--text-muted);
+    line-height: var(--leading-loose);
+    max-width: 60ch;
+  }
+  .process__out {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  .process-cta {
+    background: var(--bg-inverse);
+    color: var(--text-inverse);
+  }
+  .process-cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+  .process-cta h2 {
+    color: var(--text-inverse);
+    font-size: var(--text-4xl);
+  }
+  .process-cta .lead {
+    color: var(--text-inverse);
+    opacity: 0.6;
+    margin-bottom: var(--space-2);
+  }
+
+  @media (max-width: 640px) {
+    .process__item {
+      grid-template-columns: 56px 1fr;
+      gap: var(--space-6);
+    }
+    .process__title {
+      font-size: var(--text-2xl);
+    }
+  }
+</style>

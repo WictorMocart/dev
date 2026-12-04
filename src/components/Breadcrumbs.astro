@@ -1,0 +1,50 @@
+---
+import { site } from '@lib/site';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+
+const listSchema = items.map((c, i) => ({
+  '@type': 'ListItem',
+  position: i + 1,
+  name: c.label,
+  ...(c.href ? { item: new URL(c.href, site.url).toString() } : {}),
+}));
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: listSchema,
+};
+---
+
+<nav class="breadcrumb" aria-label="Хлебные крошки">
+  {items.map((item, i) => (
+    <span class="breadcrumb__group">
+      {item.href && i < items.length - 1 ? (
+        <a href={item.href}>{item.label}</a>
+      ) : (
+        <span class="breadcrumb__current">{item.label}</span>
+      )}
+      {i < items.length - 1 && <span class="breadcrumb__sep" aria-hidden="true">/</span>}
+    </span>
+  ))}
+</nav>
+
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+<style>
+  .breadcrumb__group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+</style>

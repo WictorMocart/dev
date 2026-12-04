@@ -1,0 +1,575 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import AbstractCover from '@components/AbstractCover.astro';
+import { site } from '@lib/site';
+import { services } from '@data/services';
+import { workCases } from '@data/work';
+import { getLatestArticles } from '@data/journal';
+
+const featured = workCases.slice(0, 4);
+const latestArticles = getLatestArticles(3);
+
+const heroLines: { t: string; accent?: boolean }[][] = [
+  [{ t: 'Мы' }, { t: 'создаём' }],
+  [{ t: 'цифровые' }, { t: 'впечатления', accent: true }],
+  [{ t: 'которые' }, { t: 'приносят' }, { t: 'деньги.' }],
+];
+
+const testimonialData = [
+  { quote: 'Не ищут проблем, а ищут решение.', name: 'Анастасия', role: '' },
+];
+
+const marqueeItems = ['Веб-разработка', 'UI/UX Дизайн', 'E-commerce', 'Мобильные приложения', 'Брендинг', 'Производительность'];
+---
+
+<BaseLayout>
+  <!-- ===== HERO · Манифест ===== -->
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow hero__eyebrow" data-reveal>{site.descriptor} · {site.address}</p>
+      <h1 class="hero__title">
+        {heroLines.map((line) => {
+          let delay = 0;
+          return (
+            <span class="hero__line">
+              {line.map((w) => {
+                const d = delay;
+                delay += 80;
+                return (
+                  <span
+                    data-reveal
+                    style={`--reveal-delay:${d}ms`}
+                    class:list={[{ 'hero__accent': w.accent }]}
+                  >
+                    {w.t}
+                    {' '}
+                  </span>
+                );
+              })}
+            </span>
+          );
+        })}
+      </h1>
+      <div class="hero__row">
+        <p class="lead hero__lead" data-reveal style="--reveal-delay:520ms">
+          Мы не «делаем сайты». Мы строим цифровые продукты, где форма следует за
+          смыслом, а каждый пиксель работает на результат.
+        </p>
+        <div class="hero__cta" data-reveal style="--reveal-delay:620ms">
+          <a class="btn btn--gold" href="/contacts/">Обсудить проект</a>
+          <a class="btn btn--outline" href="/work/">Смотреть кейсы</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__numbers">
+      <div class="container">
+        <ul class="stats" data-reveal="scale" style="--reveal-delay:120ms">
+          <li class="stats__item">
+            <span class="stats__value">Честно</span>
+            <span class="stats__label">смета фиксируется до старта</span>
+          </li>
+          <li class="stats__item">
+            <span class="stats__value">Лично</span>
+            <span class="stats__label">без шаблонов и конвейера</span>
+          </li>
+          <li class="stats__item">
+            <span class="stats__value">В срок</span>
+            <span class="stats__label">реальные дедлайны</span>
+          </li>
+          <li class="stats__item">
+            <span class="stats__value">Прозрачно</span>
+            <span class="stats__label">процесс из 6 этапов</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ФИЛОСОФИЯ ===== -->
+  <section class="section philosophy">
+    <div class="container">
+      <div class="philosophy__head">
+        <p class="eyebrow" data-reveal>Философия</p>
+      </div>
+      <h2 class="philosophy__title" data-reveal>
+        Мы не делаем «сайты».<br />
+        Мы строим инструменты,<br />
+        <span class="philosophy__em">которые приносят деньги.</span>
+      </h2>
+      <div class="philosophy__cols">
+        <p data-reveal>
+          Цифровой продукт — это не картинка. Это система, которая встречает
+          клиента, отвечает на его вопросы и приводит к действию. Красота здесь —
+          не цель, а следствие порядка.
+        </p>
+        <p data-reveal style="--reveal-delay:90ms">
+          Мы отказываемся от декора ради декора. Каждая секция, анимация и текст
+          проходят один фильтр: «это помогает пользователю или бизнесу?». Если
+          нет — этого на сайте не будет.
+        </p>
+        <p data-reveal style="--reveal-delay:180ms">
+          Результат мы измеряем в цифрах: конверсия, скорость, удержание, выручка.
+          Поэтому наши проекты не просто нравятся — они окупаются.
+        </p>
+      </div>
+    </div>
+  </section>
+<hr class="rule" />
+
+  <!-- ===== УСЛУГИ ===== -->
+  <section class="section services">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <p class="eyebrow" data-reveal>Экспертиза</p>
+          <h2 data-reveal>Три направления,<br />одна система</h2>
+        </div>
+        <a class="uc u-link u-link--gold" href="/services/" data-reveal>Все услуги ↗</a>
+      </div>
+      <div class="services__grid">
+        {services.map((s, i) => (
+          <a class="service-card" href={`/services/${s.slug}/`} data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <span class="service-card__index mono">/{s.index}</span>
+            <h3 class="service-card__title">{s.name}</h3>
+            <p class="service-card__tagline gold">{s.tagline}</p>
+            <p class="service-card__desc">{s.description}</p>
+            <span class="service-card__arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ИЗБРАННЫЕ КЕЙСЫ ===== -->
+  <section class="section featured">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <p class="eyebrow" data-reveal>Портфолио</p>
+          <h2 data-reveal>Наши первые проекты</h2>
+        </div>
+        <a class="uc u-link u-link--gold" href="/work/" data-reveal>Все кейсы ↗</a>
+      </div>
+      <div class="featured__grid">
+        {featured.map((c, i) => (
+          <a class="case-card" href={`/work/${c.slug}/`} data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <div class="case-card__media zoom-media">
+              <AbstractCover from={c.cover.from} to={c.cover.to} accent={c.cover.accent} ratio="3 / 3.4" />
+              <span class="case-card__year mono">{c.year}</span>
+              <span class="case-card__title">{c.title}</span>
+            </div>
+            <div class="case-card__meta">
+              <span class="case-card__client">{c.client}</span>
+              <span class="case-card__cat mono">{c.category}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===== ОТЗЫВЫ ===== -->
+  <section class="section testimonials">
+    <div class="container">
+      <p class="eyebrow" data-reveal>Отзывы</p>
+      <div class="testimonials__grid">
+        {testimonialData.map((t, i) => (
+          <figure class="testimonial" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <blockquote class="testimonial__quote serif">«{t.quote}»</blockquote>
+            <figcaption class="testimonial__meta">
+              <span class="testimonial__name">{t.name}</span>
+              {t.role && <span class="testimonial__role mono">{t.role}</span>}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ЖУРНАЛ · кратко ===== -->
+  <section class="section journal">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <p class="eyebrow" data-reveal>Журнал</p>
+          <h2 data-reveal>Мысли и наблюдения</h2>
+        </div>
+        <a class="uc u-link u-link--gold" href="/journal/" data-reveal>Все статьи ↗</a>
+      </div>
+      <div class="journal__grid">
+        {latestArticles.map((a, i) => (
+          <a class="article-card" href={`/journal/${a.slug}/`} data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <span class="article-card__meta mono">{a.dateLabel} · {a.readingTime}</span>
+            <h3 class="article-card__title">{a.title}</h3>
+            <span class="article-card__cat mono">{a.category}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta">
+    <div class="container">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          {[...marqueeItems, ...marqueeItems].map((m) => (
+            <span class="marquee__item"><span class="marquee__dot">•</span>{m}</span>
+          ))}
+        </div>
+      </div>
+      <div class="cta__inner">
+        <h2 class="cta__title" data-reveal>Готовы создать<br />нечто выдающееся?</h2>
+        <p class="lead cta__lead" data-reveal>Расскажите о задаче — предложим решение<br />и честную оценку в течение дня.</p>
+        <a class="btn btn--gold" href="/contacts/" data-reveal>Начать проект</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---- HERO ---- */
+  .hero {
+    padding-top: calc(var(--header-height) + clamp(3rem, 8vw, 7rem));
+    padding-bottom: var(--space-16);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+  }
+  .hero__title {
+    font-size: var(--text-6xl);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin-top: var(--space-8);
+    font-weight: 500;
+  }
+  .hero__line {
+    display: block;
+  }
+  .hero__accent {
+    color: var(--accent-gold);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .hero__row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-10);
+    margin-top: var(--space-12);
+  }
+  .hero__lead {
+    max-width: 34rem;
+  }
+  .hero__cta {
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .hero__numbers {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: var(--space-10);
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-8);
+  }
+  .stats__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .stats__value {
+    font-family: var(--font-serif);
+    font-size: var(--text-3xl);
+    font-weight: 500;
+    line-height: 1;
+  }
+  .stats__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  /* ---- ФИЛОСОФИЯ ---- */
+  .philosophy__head {
+    margin-bottom: var(--space-10);
+  }
+  .philosophy__title {
+    font-size: var(--text-4xl);
+    max-width: 56rem;
+    margin-bottom: var(--space-16);
+  }
+  .philosophy__em {
+    color: var(--accent-gold);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .philosophy__cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-10);
+  }
+  .philosophy__cols p {
+    color: var(--text-muted);
+    line-height: var(--leading-loose);
+  }
+
+  /* ---- УСЛУГИ ---- */
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+  .service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-10);
+    background: var(--bg-primary);
+    transition: background-color var(--duration-base) var(--ease-out);
+  }
+  .service-card:hover {
+    background: var(--bg-secondary);
+  }
+  .service-card__index {
+    font-size: var(--text-sm);
+    color: var(--accent-gold);
+  }
+  .service-card__title {
+    font-size: var(--text-2xl);
+    margin-top: var(--space-4);
+  }
+  .service-card__tagline {
+    font-size: var(--text-sm);
+    letter-spacing: 0.02em;
+  }
+  .service-card__desc {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+  .service-card__arrow {
+    margin-top: auto;
+    padding-top: var(--space-6);
+    color: var(--accent-gold);
+    font-size: var(--text-xl);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .service-card:hover .service-card__arrow {
+    transform: translateX(6px);
+  }
+
+  /* ---- ИЗБРАННЫЕ КЕЙСЫ ---- */
+  .featured__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+  }
+  .case-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .case-card__media {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .case-card__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.08) 45%,
+      transparent 60%
+    );
+  }
+  .case-card__year {
+    position: absolute;
+    top: 1rem;
+    right: 1.1rem;
+    z-index: 2;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wider);
+  }
+  .case-card__title {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1.1rem;
+    z-index: 2;
+    color: #fff;
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    font-weight: 500;
+  }
+  .case-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .case-card__client {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  .case-card__cat {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    flex: none;
+  }
+/* ---- ОТЗЫВЫ ---- */
+  .testimonials__grid {
+    margin-top: var(--space-12);
+    max-width: 52rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .testimonial {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .testimonial__quote {
+    font-size: var(--text-3xl);
+    line-height: var(--leading-snug);
+    color: var(--text-primary);
+  }
+  .testimonial__meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .testimonial__name {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  .testimonial__role {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+
+  /* ---- ЖУРНАЛ ---- */
+  .journal__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-10);
+  }
+  .article-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .article-card__meta {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .article-card__title {
+    font-size: var(--text-xl);
+    transition: color var(--duration-base) var(--ease-out);
+  }
+  .article-card:hover .article-card__title {
+    color: var(--accent-gold);
+  }
+  .article-card__cat {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-top: auto;
+  }
+
+  /* ---- CTA ---- */
+  .cta {
+    padding-block: var(--space-32) var(--space-20);
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .marquee {
+    margin-bottom: var(--space-20);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: var(--space-6);
+  }
+  .marquee__item {
+    font-family: var(--font-serif);
+    font-size: var(--text-3xl);
+    color: var(--text-faint);
+    padding-inline: var(--space-6);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+  .marquee__dot {
+    color: var(--accent-gold);
+    font-size: 0.5em;
+  }
+  .cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
+  }
+  .cta__title {
+    font-size: var(--text-5xl);
+  }
+  .cta__lead {
+    margin-bottom: var(--space-2);
+  }
+
+  /* ---- АДАПТИВ ---- */
+  @media (max-width: 1024px) {
+    .services__grid,
+    .philosophy__cols {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .featured__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stats {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-8) var(--space-6);
+    }
+  }
+  @media (max-width: 640px) {
+    .services__grid,
+    .philosophy__cols,
+    .featured__grid,
+    .journal__grid,
+    .testimonials__grid {
+      grid-template-columns: 1fr;
+    }
+    .hero__row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .service-card {
+      padding: var(--space-8);
+    }
+  }
+</style>

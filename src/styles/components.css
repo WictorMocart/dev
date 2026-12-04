@@ -1,0 +1,393 @@
+/* ==========================================================================
+   AUREL · Компоненты: кнопки, ссылки, формы, бейджи, хлебные крошки
+   ========================================================================== */
+
+/* ---- Кнопки ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  padding: 0.95rem 2rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn--solid {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+}
+.btn--solid:hover {
+  background: var(--accent-gold);
+  color: #1a1a1a;
+}
+.btn--gold {
+  background: var(--accent-gold);
+  color: #1a1a1a;
+}
+.btn--gold:hover {
+  background: var(--accent-gold-strong);
+  color: #ffffff;
+}
+.btn--outline {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+.btn--outline:hover {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--bg-primary);
+}
+.btn--ghost {
+  color: var(--text-primary);
+  padding-inline: 0.25rem;
+}
+.btn__icon {
+  display: inline-flex;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+.btn:hover .btn__icon {
+  transform: translateX(4px);
+}
+
+/* ---- Ссылки: тонкое золотое подчёркивание ---- */
+.u-link {
+  position: relative;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--duration-base) var(--ease-out);
+  padding-bottom: 2px;
+}
+.u-link:hover,
+.u-link:focus-visible {
+  background-size: 100% 1px;
+}
+.u-link--gold {
+  color: var(--accent-gold);
+}
+
+/* Ссылка с анимацией зачёркивания (line-through) */
+.u-strike {
+  position: relative;
+  display: inline-block;
+}
+.u-strike::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+.u-strike:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---- Бейджи / теги ---- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.38rem 0.8rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+}
+.tag--gold {
+  color: var(--accent-gold);
+  border-color: rgba(197, 160, 89, 0.4);
+}
+.tag--solid {
+  background: var(--bg-secondary);
+  border-color: var(--bg-secondary);
+}
+
+/* ---- Чипы (фильтры портфолио) ---- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  background: transparent;
+  transition:
+    color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+.chip:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+.chip.is-active {
+  color: var(--bg-primary);
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+/* ---- Хлебные крошки ---- */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.breadcrumb__sep {
+  color: var(--accent-gold);
+}
+.breadcrumb a {
+  color: var(--text-muted);
+  transition: color var(--duration-base) var(--ease-out);
+}
+.breadcrumb a:hover {
+  color: var(--accent-gold);
+}
+.breadcrumb__current {
+  color: var(--text-primary);
+}
+
+/* ---- Заголовок секции ---- */
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 44rem;
+  margin-bottom: var(--space-16);
+}
+.section-head--row {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  max-width: none;
+  flex-wrap: wrap;
+}
+
+/* ---- Rich-text (тела статей / кейсов) ---- */
+.rich-text {
+  font-size: var(--text-lg);
+  line-height: var(--leading-loose);
+  color: var(--text-primary);
+}
+.rich-text > * + * {
+  margin-top: 1.5em;
+}
+.rich-text h2 {
+  font-size: var(--text-3xl);
+  margin-top: 2.2em;
+}
+.rich-text h3 {
+  font-size: var(--text-2xl);
+  margin-top: 1.8em;
+}
+.rich-text p {
+  color: var(--text-muted);
+}
+.rich-text strong {
+  color: var(--text-primary);
+}
+.rich-text ul,
+.rich-text ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  padding-left: 1.4em;
+}
+.rich-text ul li {
+  position: relative;
+  color: var(--text-muted);
+}
+.rich-text ul li::before {
+  content: "";
+  position: absolute;
+  left: -1.4em;
+  top: 0.7em;
+  width: 0.6em;
+  height: 1px;
+  background: var(--accent-gold);
+}
+.rich-text ol {
+  list-style: decimal;
+  padding-left: 1.6em;
+}
+.rich-text ol li::marker {
+  color: var(--accent-gold);
+  font-family: var(--font-mono);
+}
+.rich-text blockquote {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+  padding-left: 2rem;
+  border-left: 1px solid var(--accent-gold);
+  font-style: italic;
+}
+.rich-text figure {
+  margin-block: 2.5em;
+}
+.rich-text figcaption {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-top: 0.9rem;
+}
+.rich-text code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--bg-secondary);
+  padding: 0.15em 0.45em;
+  border-radius: var(--radius-sm);
+}
+.rich-text a {
+  color: var(--accent-gold);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--duration-base) var(--ease-out);
+}
+.rich-text a:hover {
+  background-size: 100% 1px;
+}
+
+/* ---- Формы ---- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.input,
+.textarea,
+.select {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.1rem;
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--text-faint);
+}
+.input:focus,
+.textarea:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px var(--accent-gold-soft);
+}
+.textarea {
+  resize: vertical;
+  min-height: 9rem;
+}
+.select {
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23C5A059' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.1rem center;
+  padding-right: 2.6rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+.form-grid .field--wide {
+  grid-column: 1 / -1;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.checkbox input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent-gold);
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Page hero (общий для внутренних страниц) ---- */
+.page-hero {
+  padding-top: calc(var(--header-height) + clamp(3rem, 7vw, 6rem));
+  padding-bottom: var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.page-hero .breadcrumb {
+  margin-bottom: var(--space-6);
+}
+.page-hero h1 {
+  font-size: var(--text-5xl);
+  max-width: 20ch;
+  line-height: 1.06;
+}
+.page-hero .lead {
+  max-width: 56ch;
+  margin-top: var(--space-4);
+}

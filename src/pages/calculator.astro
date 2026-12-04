@@ -1,0 +1,116 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Calculator from '@islands/Calculator.tsx';
+
+const faq = [
+  {
+    q: 'Насколько точна эта оценка?',
+    a: 'Это ориентир — порядок цифр и сроков. Точную смету мы зафиксируем после бесплатного брифа, когда поймём цели и объём.',
+  },
+  {
+    q: 'Что влияет на стоимость больше всего?',
+    a: 'Тип продукта и количество уникальных решений. Глубина дизайна, интеграции и сроки меняют итог сильнее «количества страниц».',
+  },
+  {
+    q: 'Почему диапазон, а не точная цифра?',
+    a: 'Честно: до брифа назвать точную цифру невозможно. Диапазон показывает логику ценообразования, а не скрывает сюрприз.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Калькулятор стоимости — AUREL"
+  description="Рассчитайте предварительную стоимость разработки сайта или мобильного приложения: тип проекта, сложность, сроки и дополнительные опции."
+  jsonLd={[faqSchema]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Калькулятор' }]} />
+      <p class="eyebrow" data-reveal>Прозрачность цен</p>
+      <h1 data-reveal>Оценка<br />стоимости</h1>
+      <p class="lead" data-reveal>
+        Выберите параметры — покажем честный диапазон. Без продавца, без давления,
+        без «оставьте телефон, и мы перезвоним».
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="container" data-reveal="none">
+      <Calculator client:visible />
+    </div>
+  </section>
+
+  <section class="section calc-faq">
+    <div class="container">
+      <div class="calc-faq__head">
+        <p class="eyebrow" data-reveal>Честно о цифрах</p>
+        <h2 data-reveal>Как мы считаем</h2>
+      </div>
+      <div class="calc-faq__list">
+        {faq.map((f, i) => (
+          <details class="calc-faq__item" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+            <summary class="calc-faq__q">{f.q}<span class="calc-faq__toggle" aria-hidden="true">+</span></summary>
+            <p class="calc-faq__a">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .calc-faq__head {
+    margin-bottom: var(--space-10);
+  }
+  .calc-faq__head h2 {
+    font-size: var(--text-3xl);
+    margin-top: var(--space-3);
+  }
+  .calc-faq__list {
+    border-top: 1px solid var(--border-subtle);
+  }
+  .calc-faq__item {
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: var(--space-6);
+  }
+  .calc-faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    cursor: pointer;
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    list-style: none;
+  }
+  .calc-faq__q::-webkit-details-marker {
+    display: none;
+  }
+  .calc-faq__toggle {
+    flex: none;
+    color: var(--accent-gold);
+    font-family: var(--font-mono);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .calc-faq__item[open] .calc-faq__toggle {
+    transform: rotate(45deg);
+  }
+  .calc-faq__a {
+    margin-top: var(--space-4);
+    color: var(--text-muted);
+    line-height: var(--leading-loose);
+    max-width: 64ch;
+  }
+</style>

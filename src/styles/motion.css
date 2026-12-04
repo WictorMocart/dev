@@ -1,0 +1,161 @@
+/* ==========================================================================
+   AUREL · Движение: reveal, курсор, переходы страниц, marquee
+   ========================================================================== */
+
+/* ---- Reveal (opacity + translateY, ease-out) ---- */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity var(--duration-reveal) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+html.js [data-reveal='left'] {
+  transform: translateX(-28px);
+}
+html.js [data-reveal='right'] {
+  transform: translateX(28px);
+}
+html.js [data-reveal='scale'] {
+  transform: scale(0.96);
+}
+html.js [data-reveal='none'] {
+  transform: none;
+}
+html.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Кастомный курсор (dot + ring) ---- */
+.custom-cursor__dot,
+.custom-cursor__ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+.custom-cursor__dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-gold);
+}
+.custom-cursor__ring {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(197, 160, 89, 0.55);
+  transition:
+    width var(--duration-base) var(--ease-out),
+    height var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out);
+}
+.custom-cursor__ring.is-hover {
+  width: 58px;
+  height: 58px;
+  background: var(--accent-gold-soft);
+}
+.custom-cursor__ring.is-down {
+  width: 26px;
+  height: 26px;
+}
+
+/* Курсор активен только на устройствах с точным указателем */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor {
+    cursor: none;
+  }
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"],
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select,
+  body.has-custom-cursor label,
+  body.has-custom-cursor .chip {
+    cursor: none;
+  }
+}
+
+/* ---- Переходы страниц (ClientRouter / View Transitions) ---- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+main {
+  view-transition-name: main;
+}
+::view-transition-old(main) {
+  animation: fade-out var(--duration-slow) var(--ease-in-out);
+}
+::view-transition-new(main) {
+  animation: fade-in var(--duration-slow) var(--ease-in-out);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---- Marquee (бегущая строка) ---- */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee__track {
+  display: inline-flex;
+  animation: marquee-scroll 32s linear infinite;
+}
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---- Микро-интерактив: лёгкий сдвиг изображения ---- */
+.zoom-media {
+  overflow: hidden;
+}
+.zoom-media img {
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+.zoom-media:hover img {
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .marquee__track {
+    animation: none;
+  }
+}

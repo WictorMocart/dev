@@ -1,0 +1,193 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import AbstractCover from '@components/AbstractCover.astro';
+import { articles } from '@data/journal';
+import { site } from '@lib/site';
+
+export function getStaticPaths() {
+  return articles.map((a) => ({ params: { slug: a.slug }, props: { article: a } }));
+}
+
+interface Props {
+  article: (typeof articles)[number];
+}
+
+const { article: a } = Astro.props;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: a.title,
+  description: a.excerpt,
+  datePublished: a.date,
+  inLanguage: 'ru-RU',
+  author: { '@type': 'Organization', name: site.legalName, url: site.url },
+  publisher: { '@type': 'Organization', name: site.legalName, url: site.url },
+  image: new URL('/og-cover.svg', site.url).toString(),
+};
+
+const others = articles.filter((x) => x.slug !== a.slug).slice(0, 2);
+---
+
+<BaseLayout
+  title={`${a.title} — Журнал · AUREL`}
+  description={a.excerpt}
+  type="article"
+  jsonLd={[articleSchema]}
+>
+  <article>
+    <header class="page-hero">
+      <div class="container">
+        <Breadcrumbs
+          items={[
+            { label: 'Главная', href: '/' },
+            { label: 'Журнал', href: '/journal/' },
+            { label: a.title },
+          ]}
+        />
+        <p class="eyebrow" data-reveal>{a.category} · {a.dateLabel}</p>
+        <h1 data-reveal>{a.title}</h1>
+        <p class="lead" data-reveal>{a.excerpt}</p>
+        <div class="article-hero__tags" data-reveal>
+          {a.tags.map((t) => (
+            <span class="tag tag--gold">{t}</span>
+          ))}
+        </div>
+      </div>
+    </header>
+
+    <section class="section section--flush">
+      <div class="container">
+        <div class="article-hero__cover" data-reveal="scale">
+          <AbstractCover from={a.hero.from} to={a.hero.to} accent={a.hero.accent} ratio="21 / 9" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--flush">
+      <div class="container">
+        <div class="article-prose">
+          <div class="rich-text">
+            {a.blocks.map((b) => {
+              if (b.type === 'paragraph') return <p>{b.text}</p>;
+              if (b.type === 'heading') return <h2>{b.text}</h2>;
+              if (b.type === 'quote') {
+                return (
+                  <blockquote>
+                    {b.text}
+                    {b.author && <footer class="rich-quote__author">— {b.author}</footer>}
+                  </blockquote>
+                );
+              }
+              return (
+                <ul>
+                  {b.items.map((it) => (
+                    <li>{it}</li>
+                  ))}
+                </ul>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-more">
+      <div class="container">
+        <hr class="rule" />
+        <div class="article-more__head">
+          <h2>Читать дальше</h2>
+          <a class="uc u-link u-link--gold" href="/journal/">Все статьи ↗</a>
+        </div>
+        <div class="article-more__grid">
+          {others.map((o) => (
+            <a class="article-mini" href={`/journal/${o.slug}/`}>
+              <span class="mono article-mini__meta">{o.dateLabel} · {o.readingTime}</span>
+              <h3 class="article-mini__title">{o.title}</h3>
+              <span class="mono article-mini__cat">{o.category}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-hero__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .article-hero__cover {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .article-prose {
+    max-width: 46rem;
+    margin-inline: auto;
+  }
+
+  .rich-quote__author {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-style: normal;
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-top: 1rem;
+    display: block;
+  }
+
+  .article-more__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-block: var(--space-12);
+  }
+  .article-more__head h2 {
+    font-size: var(--text-3xl);
+  }
+  .article-more__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-10);
+  }
+  .article-mini {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .article-mini__meta {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .article-mini__title {
+    font-size: var(--text-2xl);
+    transition: color var(--duration-base) var(--ease-out);
+  }
+  .article-mini:hover .article-mini__title {
+    color: var(--accent-gold);
+  }
+  .article-mini__cat {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-top: auto;
+  }
+
+  @media (max-width: 640px) {
+    .article-more__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
