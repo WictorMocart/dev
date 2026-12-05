@@ -2,7 +2,11 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Страница не найдена — WEBCRAFT" noindex>
+<BaseLayout
+  title="Страница не найдена — WEBCRAFT"
+  description="Такой страницы нет на сайте webcraft.by. Перейдите на главную, в портфолио или к услугам цифрового ателье WEBCRAFT."
+  noindex
+>
   <section class="notfound">
     <div class="container">
       <p class="notfound__code mono">404</p>
@@ -11,7 +15,11 @@ import BaseLayout from '@layouts/BaseLayout.astro';
         Возможно, ссылка устарела или страница переехала. Начните с главной —
         там точно есть что посмотреть.
       </p>
-      <a class="btn btn--gold" href="/">Вернуться на главную</a>
+      <div class="notfound__actions">
+        <a class="btn btn--gold" href="/">Вернуться на главную</a>
+        <a class="btn btn--outline" href="/work/">Портфолио</a>
+        <a class="btn btn--outline" href="/services/">Услуги</a>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -40,5 +48,10 @@ import BaseLayout from '@layouts/BaseLayout.astro';
   .notfound__lead {
     max-width: 40ch;
     margin-bottom: var(--space-2);
+  }
+  .notfound__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
   }
 </style>

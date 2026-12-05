@@ -3,7 +3,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import AbstractCover from '@components/AbstractCover.astro';
 import { articles } from '@data/journal';
-import { site } from '@lib/site';
+import { site, absoluteUrl, schemaIds } from '@lib/site';
 
 export function getStaticPaths() {
   return articles.map((a) => ({ params: { slug: a.slug }, props: { article: a } }));
@@ -15,25 +15,35 @@ interface Props {
 
 const { article: a } = Astro.props;
 
+const pageUrl = absoluteUrl(`/journal/${a.slug}/`);
+const published = `${a.date}T10:00:00+03:00`;
+const modified = `${a.updated ?? a.date}T10:00:00+03:00`;
 const articleSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
+  '@type': 'BlogPosting',
+  '@id': `${pageUrl}#article`,
   headline: a.title,
   description: a.excerpt,
-  datePublished: a.date,
+  datePublished: published,
+  dateModified: modified,
   inLanguage: 'ru-RU',
-  author: { '@type': 'Organization', name: site.legalName, url: site.url },
-  publisher: { '@type': 'Organization', name: site.legalName, url: site.url },
-  image: new URL('/og-cover.svg', site.url).toString(),
+  articleSection: a.category,
+  keywords: a.tags.join(', '),
+  url: pageUrl,
+  mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+  author: { '@id': schemaIds.organization },
+  publisher: { '@id': schemaIds.organization },
+  image: absoluteUrl(site.ogImage),
 };
 
 const others = articles.filter((x) => x.slug !== a.slug).slice(0, 2);
 ---
 
 <BaseLayout
-  title={`${a.title} — Журнал · WEBCRAFT`}
+  title={`${a.title} — Журнал WEBCRAFT`}
   description={a.excerpt}
   type="article"
+  publishedTime={published}
+  modifiedTime={modified}
   jsonLd={[articleSchema]}
 >
   <article>

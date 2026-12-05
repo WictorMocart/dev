@@ -11,7 +11,10 @@ export interface Article {
   title: string;
   excerpt: string;
   category: string;
+  /** Дата публикации YYYY-MM-DD */
   date: string;
+  /** Дата последнего обновления YYYY-MM-DD (если статья правилась) */
+  updated?: string;
   dateLabel: string;
   readingTime: string;
   tags: string[];
@@ -26,8 +29,9 @@ export const articles: Article[] = [
     excerpt:
       'Пользователи не читают сайт — они его ощущают. Рассказываем, почему производительность стала главной привилегией премиального продукта.',
     category: 'Производительность',
-    date: '2026-03-18',
-    dateLabel: '18 марта 2026',
+    date: '2026-12-05',
+    updated: '2026-12-05',
+    dateLabel: '5 декабря 2026',
     readingTime: '6 мин',
     tags: ['Core Web Vitals', 'Lighthouse', 'Performance'],
     hero: { from: '#e8dcbe', to: '#c5a059', accent: '#a9843f' },
@@ -77,8 +81,9 @@ export const articles: Article[] = [
     excerpt:
       'Дизайн-система — это не набор кнопок, а язык. Рассказываем, как токены и компоненты делают интерфейс консистентным и масштабируемым.',
     category: 'Дизайн',
-    date: '2026-02-27',
-    dateLabel: '27 февраля 2026',
+    date: '2026-12-05',
+    updated: '2026-12-05',
+    dateLabel: '5 декабря 2026',
     readingTime: '7 мин',
     tags: ['Design Tokens', 'UI-kit', 'Дизайн-системы'],
     hero: { from: '#d9c6b0', to: '#a97c50', accent: '#a9843f' },
@@ -125,8 +130,9 @@ export const articles: Article[] = [
     excerpt:
       'Композабельная коммерция, персонализация без рекламной пошлости и скорость как преимущество — что будет продавать в этом году.',
     category: 'Аналитика',
-    date: '2026-01-30',
-    dateLabel: '30 января 2026',
+    date: '2026-12-05',
+    updated: '2026-12-05',
+    dateLabel: '5 декабря 2026',
     readingTime: '5 мин',
     tags: ['E-commerce', 'Тренды', 'Стратегия'],
     hero: { from: '#ece0c8', to: '#b08a5f', accent: '#a9843f' },
@@ -175,8 +181,9 @@ export const articles: Article[] = [
     excerpt:
       'Прозрачно о деньгах: почему одинаковые на вид сайты стоят по-разному и как не переплатить за «воздух».',
     category: 'Процесс',
-    date: '2025-12-15',
-    dateLabel: '15 декабря 2025',
+    date: '2026-12-05',
+    updated: '2026-12-05',
+    dateLabel: '5 декабря 2026',
     readingTime: '6 мин',
     tags: ['Бюджет', 'Процесс', 'Прозрачность'],
     hero: { from: '#e6ddd0', to: '#9c8a6d', accent: '#a9843f' },
@@ -223,8 +230,9 @@ export const articles: Article[] = [
     excerpt:
       'Почему мы строим сайты на Astro: статическая генерация, островная гидратация и ноль лишнего JavaScript.',
     category: 'Технологии',
-    date: '2025-11-20',
-    dateLabel: '20 ноября 2025',
+    date: '2026-12-05',
+    updated: '2026-12-05',
+    dateLabel: '5 декабря 2026',
     readingTime: '8 мин',
     tags: ['Astro', 'React', 'Архитектура', 'SSG'],
     hero: { from: '#232a54', to: '#40406e', accent: '#c5a059' },

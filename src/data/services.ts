@@ -8,6 +8,9 @@ export interface Service {
   category: string;
   description: string;
   seoIntro: string;
+  /** Meta description до 160 символов */
+  seoTitle: string;
+  seoDescription: string;
   features: { title: string; text: string }[];
   stack: string[];
   deliverables: string[];
@@ -19,6 +22,9 @@ export const services: Service[] = [
     slug: 'web',
     index: '01',
     name: 'Веб-разработка',
+    seoTitle: 'Разработка сайтов в Гомеле — WEBCRAFT',
+    seoDescription:
+      'Разработка сайтов в Гомеле под ключ: корпоративные сайты, лендинги и интернет-магазины. Быстрая загрузка, SEO-разметка и фиксированная смета.',
     tagline: 'Сайты, которые продают',
     category: 'Сайты · Лендинги · Магазины',
     description:
@@ -55,6 +61,9 @@ export const services: Service[] = [
     slug: 'mobile',
     index: '02',
     name: 'Мобильные приложения',
+    seoTitle: 'Разработка мобильных приложений iOS и Android — WEBCRAFT',
+    seoDescription:
+      'Разработка мобильных приложений для iOS и Android в Гомеле: UX, дизайн, бэкенд и публикация в App Store и Google Play под ключ.',
     tagline: 'Продукт в кармане клиента',
     category: 'iOS · Android',
     description:
@@ -91,6 +100,9 @@ export const services: Service[] = [
     slug: 'design',
     index: '03',
     name: 'UI/UX Дизайн',
+    seoTitle: 'UI/UX дизайн сайтов и приложений — WEBCRAFT',
+    seoDescription:
+      'UI/UX дизайн сайтов и приложений: исследования, прототипы, дизайн-системы и аудит интерфейсов. Дизайн, который помогает продавать.',
     tagline: 'Интерфейсы, которые чувствуют',
     category: 'Продуктовый дизайн · Айдентика',
     description:

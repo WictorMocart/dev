@@ -1,5 +1,5 @@
 ---
-import { site } from '@lib/site';
+import { absoluteUrl } from '@lib/site';
 
 interface Crumb {
   label: string;
@@ -12,11 +12,12 @@ interface Props {
 
 const { items } = Astro.props;
 
+// Последний элемент — текущая страница: Google рекомендует указывать и её URL
 const listSchema = items.map((c, i) => ({
   '@type': 'ListItem',
   position: i + 1,
   name: c.label,
-  ...(c.href ? { item: new URL(c.href, site.url).toString() } : {}),
+  item: absoluteUrl(c.href ?? Astro.url.pathname),
 }));
 
 const breadcrumbSchema = {

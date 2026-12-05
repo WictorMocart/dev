@@ -19,7 +19,6 @@ const faq = [
 ];
 
 const faqSchema = {
-  '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: faq.map((f) => ({
     '@type': 'Question',
@@ -30,8 +29,8 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="Калькулятор стоимости — WEBCRAFT"
-  description="Рассчитайте предварительную стоимость разработки сайта или мобильного приложения: тип проекта, сложность, сроки и дополнительные опции."
+  title="Калькулятор стоимости сайта и приложения — WEBCRAFT"
+  description="Онлайн-калькулятор стоимости разработки сайта или мобильного приложения в Гомеле: выберите тип проекта, сложность, сроки и опции."
   jsonLd={[faqSchema]}
 >
   <section class="page-hero">

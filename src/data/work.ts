@@ -1,8 +1,23 @@
 // Кейсы портфолио — история каждого проекта: задача → решение → результат.
+// Скриншоты сайтов лежат в src/assets/work/ и обновляются командой `npm run screens`.
+import type { ImageMetadata } from 'astro';
+import icosmetologistShot from '@/assets/work/icosmetologist.webp';
+import icosmetologistMobile from '@/assets/work/icosmetologist-mobile.webp';
+import vdomeremontShot from '@/assets/work/vdomeremont.webp';
+import vdomeremontMobile from '@/assets/work/vdomeremont-mobile.webp';
 
 export interface WorkCase {
   slug: string;
+  /** Адрес живого сайта — только https */
   url: string;
+  /** Домен для подписи ссылки */
+  domain: string;
+  /** Скриншоты главной страницы сайта: десктоп и мобильная версия */
+  screenshot: ImageMetadata;
+  screenshotMobile: ImageMetadata;
+  screenshotAlt: string;
+  /** Короткое SEO-описание до 160 символов */
+  seoDescription: string;
   title: string;
   client: string;
   category: string;
@@ -21,7 +36,13 @@ export const workCategories = ['Все', 'Веб'] as const;
 export const workCases: WorkCase[] = [
   {
     slug: 'icosmetologist',
-    url: 'https://icosmetologist.by',
+    url: 'https://icosmetologist.by/',
+    domain: 'icosmetologist.by',
+    screenshot: icosmetologistShot,
+    screenshotMobile: icosmetologistMobile,
+    screenshotAlt: 'Главная страница сайта icosmetologist.by — косметолог в Гомеле',
+    seoDescription:
+      'Кейс WEBCRAFT: сайт косметолога icosmetologist.by в Гомеле — услуги, прайс и онлайн-запись. Дизайн, разработка на Astro и SEO.',
     title: 'ICOSMETOLOGIST',
     client: 'Косметология · Гомель',
     category: 'Веб',
@@ -42,7 +63,13 @@ export const workCases: WorkCase[] = [
   },
   {
     slug: 'vdomeremont',
-    url: 'https://vdomeremont.by',
+    url: 'https://vdomeremont.by/',
+    domain: 'vdomeremont.by',
+    screenshot: vdomeremontShot,
+    screenshotMobile: vdomeremontMobile,
+    screenshotAlt: 'Главная страница сайта vdomeremont.by — ремонт квартир в Гомеле',
+    seoDescription:
+      'Кейс WEBCRAFT: сайт vdomeremont.by для ремонта квартир в Гомеле — услуги, калькулятор, примеры работ и заявка на замер.',
     title: 'В ДОМЕ РЕМОНТ',
     client: 'Ремонт и отделка · Беларусь',
     category: 'Веб',

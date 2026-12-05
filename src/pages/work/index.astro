@@ -1,13 +1,71 @@
 ---
+import { getImage } from 'astro:assets';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
-import WorkFilter from '@islands/WorkFilter.tsx';
+import WorkFilter, { type WorkCardData } from '@islands/WorkFilter.tsx';
 import { workCases, workCategories } from '@data/work';
+import { absoluteUrl, schemaIds } from '@lib/site';
+
+// Готовим оптимизированные скриншоты для React-острова (он не умеет astro:assets)
+const cards: WorkCardData[] = await Promise.all(
+  workCases.map(async (c) => {
+    const img = await getImage({
+      src: c.screenshot,
+      widths: [480, 720, 960, 1280, 1600],
+      sizes: '(max-width: 768px) 100vw, 50vw',
+      format: 'webp',
+      quality: 80,
+    });
+    return {
+      slug: c.slug,
+      url: c.url,
+      domain: c.domain,
+      title: c.title,
+      client: c.client,
+      category: c.category,
+      year: c.year,
+      excerpt: c.excerpt,
+      shot: {
+        src: img.src,
+        srcSet: img.srcSet.attribute,
+        sizes: '(max-width: 768px) 100vw, 50vw',
+        width: c.screenshot.width,
+        height: c.screenshot.height,
+        alt: c.screenshotAlt,
+      },
+    };
+  }),
+);
+
+const ogImage = await getImage({
+  src: workCases[0].screenshot,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  position: 'top',
+  format: 'jpg',
+  quality: 82,
+});
+
+const itemListSchema = {
+  '@type': 'ItemList',
+  name: 'Портфолио WEBCRAFT',
+  itemListElement: workCases.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: absoluteUrl(`/work/${c.slug}/`),
+    name: `${c.title} — ${c.domain}`,
+  })),
+  author: { '@id': schemaIds.organization },
+};
 ---
 
 <BaseLayout
-  title="Портфолио — WEBCRAFT"
-  description="Избранные проекты ателье WEBCRAFT: сайты, интернет-магазины, мобильные приложения и дизайн-системы. Задача, решение и результат каждого кейса в цифрах."
+  title="Портфолио — сайты, созданные WEBCRAFT в Гомеле"
+  description="Портфолио WEBCRAFT: сайты icosmetologist.by и vdomeremont.by. Скриншоты, задача, решение и результат каждого проекта — смотрите сайты вживую."
+  image={ogImage.src}
+  imageAlt="Портфолио WEBCRAFT — скриншоты сайтов клиентов"
+  jsonLd={[itemListSchema]}
 >
   <section class="page-hero">
     <div class="container">
@@ -24,7 +82,7 @@ import { workCases, workCategories } from '@data/work';
   <section class="section section--flush">
     <div class="container">
       <div data-reveal="none">
-        <WorkFilter client:visible cases={workCases} categories={[...workCategories]} />
+        <WorkFilter client:visible cases={cards} categories={[...workCategories]} />
       </div>
     </div>
   </section>

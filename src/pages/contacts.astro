@@ -2,12 +2,13 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import ContactForm from '@islands/ContactForm.tsx';
-import { site } from '@lib/site';
+import { site, schemaIds } from '@lib/site';
 ---
 
 <BaseLayout
-  title="Контакты — WEBCRAFT"
+  title="Контакты WEBCRAFT — заказать сайт в Гомеле"
   description="Свяжитесь с ателье WEBCRAFT: телефон, Telegram и e-mail. Расскажите о задаче — предложим решение и честную оценку в течение дня."
+  jsonLd={[{ '@type': 'ContactPage', name: 'Контакты WEBCRAFT', about: { '@id': schemaIds.organization } }]}
 >
   <section class="page-hero">
     <div class="container">

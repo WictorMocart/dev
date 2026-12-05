@@ -25,12 +25,29 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
   type?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
 }
 
-const { title, description, image, type, noindex, jsonLd } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  imageWidth,
+  imageHeight,
+  imageAlt,
+  type,
+  publishedTime,
+  modifiedTime,
+  noindex,
+  jsonLd,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -40,12 +57,28 @@ const { title, description, image, type, noindex, jsonLd } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="format-detection" content="telephone=no" />
+    <!-- Страховка: если сайт открыт по http или через www — сразу уводим на https://webcraft.by -->
+    <script is:inline>
+      (function (l) {
+        if (l.hostname === 'www.webcraft.by' || (l.protocol === 'http:' && l.hostname === 'webcraft.by')) {
+          l.replace('https://webcraft.by' + l.pathname + l.search + l.hash);
+        }
+      })(location);
+      document.documentElement.classList.add('js');
+    </script>
     <Seo
       title={title}
       description={description}
       image={image}
+      imageWidth={imageWidth}
+      imageHeight={imageHeight}
+      imageAlt={imageAlt}
       type={type}
+      publishedTime={publishedTime}
+      modifiedTime={modifiedTime}
       noindex={noindex}
       jsonLd={jsonLd}
     />

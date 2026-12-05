@@ -1,9 +1,21 @@
 import { useState } from 'react';
-import type { WorkCase } from '@data/work';
 import './work-grid.css';
 
+/** Данные карточки кейса: скриншот уже оптимизирован на этапе сборки */
+export interface WorkCardData {
+  slug: string;
+  url: string;
+  domain: string;
+  title: string;
+  client: string;
+  category: string;
+  year: number;
+  excerpt: string;
+  shot: { src: string; srcSet: string; sizes: string; width: number; height: number; alt: string };
+}
+
 interface Props {
-  cases: WorkCase[];
+  cases: WorkCardData[];
   categories: string[];
 }
 
@@ -30,29 +42,39 @@ export default function WorkFilter({ cases, categories }: Props) {
       </div>
 
       <div className="work-grid">
-        {filtered.map((c) => (
+        {filtered.map((c, i) => (
           <article className="work-card" key={c.slug}>
-            <a
-              className="work-card__media"
-              href={`/work/${c.slug}/`}
-              style={{ background: `linear-gradient(145deg, ${c.cover.from}, ${c.cover.to})` }}
-              aria-label={`Кейс ${c.title}`}
-            >
-              <span className="work-card__sheen" aria-hidden="true" />
-              <span className="work-card__vignette" aria-hidden="true" />
-              <span className="work-card__year">{c.year}</span>
-              <span className="work-card__title">{c.title}</span>
-              <span className="work-card__excerpt">{c.excerpt}</span>
+            <a className="work-card__media" href={`/work/${c.slug}/`} aria-label={`Кейс ${c.title}`}>
+              <span className="work-card__bar" aria-hidden="true">
+                <span className="work-card__dots"><i /><i /><i /></span>
+                <span className="work-card__url">https://{c.domain}</span>
+              </span>
+              <span className="work-card__shot">
+                <img
+                  src={c.shot.src}
+                  srcSet={c.shot.srcSet}
+                  sizes={c.shot.sizes}
+                  width={c.shot.width}
+                  height={c.shot.height}
+                  alt={c.shot.alt}
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </span>
             </a>
+            <div className="work-card__body">
+              <div className="work-card__head">
+                <h2 className="work-card__title">
+                  <a href={`/work/${c.slug}/`}>{c.title}</a>
+                </h2>
+                <span className="work-card__year">{c.year}</span>
+              </div>
+              <p className="work-card__excerpt">{c.excerpt}</p>
+            </div>
             <div className="work-card__meta">
               <span className="work-card__client">{c.client}</span>
-              <a
-                className="work-card__live"
-                href={c.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Смотреть сайт ↗
+              <a className="work-card__live" href={c.url} target="_blank" rel="noopener">
+                {c.domain} ↗
               </a>
             </div>
           </article>

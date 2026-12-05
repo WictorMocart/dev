@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import AbstractCover from '@components/AbstractCover.astro';
+import SiteShot from '@components/SiteShot.astro';
 import { site } from '@lib/site';
 import { services } from '@data/services';
 import { workCases } from '@data/work';
@@ -20,9 +20,33 @@ const testimonialData = [
 ];
 
 const marqueeItems = ['Веб-разработка', 'UI/UX Дизайн', 'E-commerce', 'Мобильные приложения', 'Брендинг', 'Производительность'];
+
+const faq = [
+  {
+    q: 'Сколько стоит разработка сайта в Гомеле?',
+    a: 'Стоимость зависит от типа сайта, объёма и сроков. Ориентир можно получить в онлайн-калькуляторе, а точную смету мы фиксируем до старта после бесплатного брифа.',
+  },
+  {
+    q: 'Сколько времени занимает создание сайта?',
+    a: 'Сайт-визитка или лендинг — от двух недель, корпоративный сайт — от четырёх, интернет-магазин и мобильное приложение — от шести-восьми недель.',
+  },
+  {
+    q: 'Работаете ли вы только с Гомелем?',
+    a: 'Нет. Мы базируемся в Гомеле, но работаем с клиентами по всей Беларуси и за её пределами — удалённо, с регулярными созвонами.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={[faqSchema]}>
   <!-- ===== HERO · Манифест ===== -->
   <section class="hero">
     <div class="container">
@@ -154,13 +178,20 @@ const marqueeItems = ['Веб-разработка', 'UI/UX Дизайн', 'E-co
       <div class="featured__grid">
         {featured.map((c, i) => (
           <a class="case-card" href={`/work/${c.slug}/`} data-reveal style={`--reveal-delay:${i * 90}ms`}>
-            <div class="case-card__media zoom-media">
-              <AbstractCover from={c.cover.from} to={c.cover.to} accent={c.cover.accent} ratio="3 / 3.4" />
+            <SiteShot
+              src={c.screenshot}
+              alt={c.screenshotAlt}
+              domain={c.domain}
+              ratio="16 / 11"
+              sizes="(max-width: 640px) 100vw, 50vw"
+              class="case-card__media"
+            />
+            <div class="case-card__head">
+              <h3 class="case-card__title">{c.title}</h3>
               <span class="case-card__year mono">{c.year}</span>
-              <span class="case-card__title">{c.title}</span>
             </div>
             <div class="case-card__meta">
-              <span class="case-card__client">{c.client}</span>
+              <span class="case-card__client">{c.client} · {c.domain}</span>
               <span class="case-card__cat mono">{c.category}</span>
             </div>
           </a>
@@ -206,6 +237,22 @@ const marqueeItems = ['Веб-разработка', 'UI/UX Дизайн', 'E-co
             <h3 class="article-card__title">{a.title}</h3>
             <span class="article-card__cat mono">{a.category}</span>
           </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section home-faq">
+    <div class="container">
+      <p class="eyebrow" data-reveal>Вопросы</p>
+      <h2 class="home-faq__title" data-reveal>Разработка сайтов в Гомеле — частые вопросы</h2>
+      <div class="home-faq__list">
+        {faq.map((f, i) => (
+          <details class="home-faq__item" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+            <summary class="home-faq__q">{f.q}<span class="home-faq__toggle" aria-hidden="true">+</span></summary>
+            <p class="home-faq__a">{f.a}</p>
+          </details>
         ))}
       </div>
     </div>
@@ -381,41 +428,27 @@ const marqueeItems = ['Веб-разработка', 'UI/UX Дизайн', 'E-co
     flex-direction: column;
     gap: var(--space-4);
   }
-  .case-card__media {
-    position: relative;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-  }
-  .case-card__media::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-      to top,
-      rgba(0, 0, 0, 0.72) 0%,
-      rgba(0, 0, 0, 0.08) 45%,
-      transparent 60%
-    );
+  .case-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.4rem;
   }
   .case-card__year {
-    position: absolute;
-    top: 1rem;
-    right: 1.1rem;
-    z-index: 2;
-    color: rgba(255, 255, 255, 0.9);
+    flex: none;
+    color: var(--text-faint);
     font-size: var(--text-xs);
     letter-spacing: var(--tracking-wider);
   }
   .case-card__title {
-    position: absolute;
-    left: 1.25rem;
-    bottom: 1.1rem;
-    z-index: 2;
-    color: #fff;
     font-family: var(--font-serif);
     font-size: var(--text-2xl);
     font-weight: 500;
+    transition: color var(--duration-base) var(--ease-out);
+  }
+  .case-card:hover .case-card__title {
+    color: var(--accent-gold);
   }
   .case-card__meta {
     display: flex;
@@ -502,6 +535,49 @@ const marqueeItems = ['Веб-разработка', 'UI/UX Дизайн', 'E-co
     text-transform: uppercase;
     color: var(--accent-gold);
     margin-top: auto;
+  }
+
+  /* ---- FAQ ---- */
+  .home-faq__title {
+    font-size: var(--text-3xl);
+    margin-top: var(--space-3);
+    margin-bottom: var(--space-10);
+    max-width: 40ch;
+  }
+  .home-faq__list {
+    border-top: 1px solid var(--border-subtle);
+  }
+  .home-faq__item {
+    border-bottom: 1px solid var(--border-subtle);
+    padding-block: var(--space-6);
+  }
+  .home-faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    cursor: pointer;
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    list-style: none;
+  }
+  .home-faq__q::-webkit-details-marker {
+    display: none;
+  }
+  .home-faq__toggle {
+    flex: none;
+    color: var(--accent-gold);
+    font-family: var(--font-mono);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .home-faq__item[open] .home-faq__toggle {
+    transform: rotate(45deg);
+  }
+  .home-faq__a {
+    margin-top: var(--space-4);
+    color: var(--text-muted);
+    line-height: var(--leading-loose);
+    max-width: 64ch;
   }
 
   /* ---- CTA ---- */

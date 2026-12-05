@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
-import { services, getService, type Service } from '@data/services';
-import { site } from '@lib/site';
+import { services, type Service } from '@data/services';
+import { site, absoluteUrl, schemaIds } from '@lib/site';
 
 export function getStaticPaths() {
   return services.map((s) => ({ params: { service: s.slug }, props: { service: s } }));
@@ -30,13 +30,35 @@ const faq = [
 ];
 
 const faqSchema = {
-  '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: faq.map((f) => ({
     '@type': 'Question',
     name: f.q,
     acceptedAnswer: { '@type': 'Answer', text: f.a },
   })),
+};
+
+const pageUrl = absoluteUrl(`/services/${s.slug}/`);
+const serviceSchema = {
+  '@type': 'Service',
+  '@id': `${pageUrl}#service`,
+  name: s.name,
+  serviceType: s.name,
+  description: s.seoDescription,
+  url: pageUrl,
+  provider: { '@id': schemaIds.organization },
+  areaServed: [
+    { '@type': 'City', name: site.city },
+    { '@type': 'Country', name: 'Беларусь' },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: s.name,
+    itemListElement: s.features.map((f) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: f.title, description: f.text },
+    })),
+  },
 };
 
 const crumbs = [
@@ -47,9 +69,9 @@ const crumbs = [
 ---
 
 <BaseLayout
-  title={`${s.name} — WEBCRAFT`}
-  description={s.seoIntro}
-  jsonLd={[faqSchema]}
+  title={s.seoTitle}
+  description={s.seoDescription}
+  jsonLd={[serviceSchema, faqSchema]}
 >
   <section class="page-hero">
     <div class="container">
