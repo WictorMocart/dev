@@ -1,9 +1,9 @@
 {
-  "name": "aurel-digital-atelier",
+  "name": "webcraft-digital-atelier",
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "AUREL — премиальное цифровое ателье. Сайт-портфолио на Astro + React.",
+  "description": "WEBCRAFT — премиальное цифровое ателье. Сайт-портфолио на Astro + React.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

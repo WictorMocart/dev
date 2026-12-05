@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://aurel.by',
+  site: 'https://webcraft.by',
   trailingSlash: 'always',
   output: 'static',
   compressHTML: true,

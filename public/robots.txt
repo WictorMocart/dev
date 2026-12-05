@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aurel.by/sitemap-index.xml
+Sitemap: https://webcraft.by/sitemap-index.xml

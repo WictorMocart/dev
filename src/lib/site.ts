@@ -1,10 +1,10 @@
 // Глобальная конфигурация сайта — единственная точка правды для метаданных и контактов.
 
 export const site = {
-  name: 'AUREL',
+  name: 'WEBCRAFT',
   descriptor: 'Цифровое ателье',
-  legalName: 'AUREL Digital Atelier',
-  url: 'https://aurel.by',
+  legalName: 'WEBCRAFT Digital Atelier',
+  url: 'https://webcraft.by',
   baseDescription:
     'Премиальное цифровое ателье из Гомеля. Проектируем и разрабатываем сайты, интерфейсы и мобильные приложения — цифровые впечатления, которые приносят бизнесу деньги.',
   keywords:

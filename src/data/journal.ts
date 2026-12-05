@@ -63,7 +63,7 @@ export const articles: Article[] = [
       {
         type: 'quote',
         text: 'Скорость — это не метрика. Это уважение к времени клиента.',
-        author: 'Принцип AUREL',
+        author: 'Принцип WEBCRAFT',
       },
       {
         type: 'paragraph',
@@ -115,7 +115,7 @@ export const articles: Article[] = [
       {
         type: 'quote',
         text: 'Дизайн-система не ограничивает креатив — она освобождает его от рутины.',
-        author: 'AUREL · Design',
+        author: 'WEBCRAFT · Design',
       },
     ],
   },
@@ -213,7 +213,7 @@ export const articles: Article[] = [
       {
         type: 'quote',
         text: 'Хорошая смета — это документ доверия, а не торга.',
-        author: 'AUREL · Процесс',
+        author: 'WEBCRAFT · Процесс',
       },
     ],
   },
@@ -261,7 +261,7 @@ export const articles: Article[] = [
       {
         type: 'quote',
         text: 'Лучший JavaScript — тот, которого нет.',
-        author: 'AUREL · Технологии',
+        author: 'WEBCRAFT · Технологии',
       },
     ],
   },
